@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .error-code {
+            font-size: 150px;
+            font-weight: bold;
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            font-size: 28px;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .error-description {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .secret-input {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            color: transparent;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            width: 300px;
+            outline: none;
+            caret-color: transparent;
+        }
+
+        .secret-input::placeholder {
+            color: #555;
+        }
+
+        /* Hacked screen styles */
+        .hacked-screen {
+            display: none;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .hacked-screen.active {
+            display: block;
+        }
+
+        .terminal-box {
+            background: linear-gradient(135deg, #0f4d0f, #1a1a1a);
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+        }
+
+        .terminal-icon {
+            font-size: 24px;
+        }
+
+        .access-granted {
+            color: #00ff00;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .download-text {
+            color: #aaa;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-yes {
+            background: #00ff00;
+            color: #000;
+        }
+
+        .btn-yes:hover {
+            background: #00cc00;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        .btn-no {
+            background: #ff4444;
+            color: white;
+        }
+
+        .btn-no:hover {
+            background: #cc0000;
+        }
+
+        .downloading {
+            color: #00ff00;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            display: none;
+        }
+
+        .downloading.active {
+            display: block;
+        }
+
+        .download-progress {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .blinking {
+            animation: blink 1s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 404 Screen -->
+        <div id="errorScreen">
+            <div class="error-code">404</div>
+            <div class="error-message">Page Not Found</div>
+            <div class="error-description">The page you're looking for doesn't exist.</div>
+            <input 
+                type="text" 
+                id="secretInput" 
+                class="secret-input" 
+                placeholder="Try typing something..."
+                autocomplete="off"
+            >
+        </div>
+
+        <!-- Hacked Screen -->
+        <div id="hackedScreen" class="hacked-screen">
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <span class="terminal-icon">▶</span>
+                    <span>SYSTEM BREACHED</span>
+                </div>
+                <div class="access-granted">ACCESS GRANTED</div>
+                <div class="download-text">
+                    Roblox.dmg file is ready for download.<br>
+                    Do you want to proceed?
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-yes" onclick="downloadFile()">YES</button>
+                    <button class="btn btn-no" onclick="goBack()">NO</button>
+                </div>
+                <div id="downloadingText" class="downloading">
+                    <div class="blinking">► Downloading Roblox.dmg...</div>
+                    <div class="download-progress">Download complete! ✓</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let typedText = '';
+        const secretInput = document.getElementById('secretInput');
+        const errorScreen = document.getElementById('errorScreen');
+        const hackedScreen = document.getElementById('hackedScreen');
+        const downloadingText = document.getElementById('downloadingText');
+
+        secretInput.addEventListener('input', function(e) {
+            typedText = e.target.value.toLowerCase();
+            
+            if (typedText === 'hack') {
+                errorScreen.style.display = 'none';
+                hackedScreen.classList.add('active');
+            }
+        });
+
+        function downloadFile() {
+            downloadingText.classList.add('active');
+            
+            // Create and download the fake .dmg file
+            const content = 'This is a simulated Roblox.dmg file for demonstration purposes only.\n\nThis is just a fun interactive game!';
+            const blob = new Blob([content], { type: 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Roblox.dmg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function goBack() {
+            hackedScreen.classList.remove('active');
+            errorScreen.style.display = 'block';
+            secretInput.value = '';
+            typedText = '';
+            downloadingText.classList.remove('active');
+        }
+    </script>
+</body>
+</html>
